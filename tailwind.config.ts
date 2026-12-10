@@ -45,8 +45,9 @@ export default {
 				textColor: "hsl(var(--theme-text) / <alpha-value>)",
 			},
 			fontFamily: {
-				// Chinese-friendly system sans stack; keep mono for code/dates
+				// Self-hosted HarmonyOS Sans variable font with unicode-range subsets; mono for code/dates
 				sans: [
+					'"HarmonyOS Sans"',
 					'"PingFang SC"',
 					'"Hiragino Sans GB"',
 					'"Microsoft YaHei"',
