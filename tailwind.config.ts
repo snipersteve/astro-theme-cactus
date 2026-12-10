@@ -45,9 +45,9 @@ export default {
 				textColor: "hsl(var(--theme-text) / <alpha-value>)",
 			},
 			fontFamily: {
-				// Self-hosted HarmonyOS Sans variable font with unicode-range subsets; mono for code/dates
+				// Self-hosted LXGW WenKai Screen with unicode-range subsets; mono for code/dates
 				sans: [
-					'"HarmonyOS Sans"',
+					'"LXGW WenKai Screen"',
 					'"PingFang SC"',
 					'"Hiragino Sans GB"',
 					'"Microsoft YaHei"',
