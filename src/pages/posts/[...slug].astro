@@ -2,23 +2,32 @@
 import { render } from "astro:content";
 import { getAllPosts } from "@/data/post";
 import PostLayout from "@/layouts/BlogPost.astro";
+import { collectionDateSort } from "@/utils/date";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 
 // if you're using an adaptor in SSR mode, getStaticPaths wont work -> https://docs.astro.build/en/guides/routing/#modifying-the-slug-example-for-ssr
 export const getStaticPaths = (async () => {
-	const blogEntries = await getAllPosts();
-	return blogEntries.map((post) => ({
-		params: { slug: post.id },
-		props: { post },
-	}));
+	const blogEntries = (await getAllPosts()).sort(collectionDateSort);
+	return blogEntries.map((post, index) => {
+		const prev = index > 0 ? blogEntries[index - 1] : undefined;
+		const next = index < blogEntries.length - 1 ? blogEntries[index + 1] : undefined;
+		return {
+			params: { slug: post.id },
+			props: {
+				post,
+				prevPost: prev ? { title: prev.data.title, href: `/posts/${prev.id}/` } : undefined,
+				nextPost: next ? { title: next.data.title, href: `/posts/${next.id}/` } : undefined,
+			},
+		};
+	});
 }) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { post } = Astro.props;
+const { post, prevPost, nextPost } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<PostLayout post={post}>
+<PostLayout nextPost={nextPost} post={post} prevPost={prevPost}>
 	<Content />
 </PostLayout>

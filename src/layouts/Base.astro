@@ -1,7 +1,9 @@
 ---
 import BaseHead from "@/components/BaseHead.astro";
+import Search from "@/components/Search.astro";
 import SkipLink from "@/components/SkipLink.astro";
 import ThemeProvider from "@/components/ThemeProvider.astro";
+import ThemeToggle from "@/components/ThemeToggle.astro";
 import Footer from "@/components/layout/Footer.astro";
 import Header from "@/components/layout/Header.astro";
 import { siteConfig } from "@/site.config";
@@ -10,11 +12,15 @@ import type { SiteMeta } from "@/types";
 interface Props {
 	meta: SiteMeta;
 	type?: string;
+	backHref?: string;
+	backLabel?: string;
 }
 
 const {
 	meta: { articleDate, description = siteConfig.description, ogImage, title },
 	type,
+	backHref = "/",
+	backLabel = "返回首页",
 } = Astro.props;
 ---
 
@@ -23,12 +29,41 @@ const {
 		<BaseHead articleDate={articleDate} description={description} ogImage={ogImage} title={title} />
 	</head>
 	<body
-		class="mx-auto flex min-h-screen max-w-3xl flex-col bg-bgColor px-4 pt-16 font-mono text-sm font-normal text-textColor antialiased sm:px-8"
+		class="mx-auto flex min-h-screen max-w-3xl flex-col bg-bgColor px-5 pt-10 font-sans text-base font-normal leading-relaxed text-textColor antialiased sm:px-8 sm:pt-14"
 	>
 		<ThemeProvider />
 		<SkipLink />
-		{type !== "post" && <Header />}
-		<main id="main">
+		{
+			type === "post" ? (
+				<header class="mb-8 flex items-center justify-between border-b border-dashed border-gray-300/80 pb-4 dark:border-gray-700/80">
+					<a
+						class="inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-opacity hover:opacity-80"
+						data-astro-prefetch
+						href={backHref}
+					>
+						<svg
+							aria-hidden="true"
+							class="h-4 w-4"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							viewBox="0 0 24 24"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+						<span>{backLabel}</span>
+					</a>
+					<div class="flex items-center gap-1">
+						<Search />
+						<ThemeToggle />
+					</div>
+				</header>
+			) : (
+				<Header />
+			)
+		}
+		<main class="flex-1" id="main">
 			<slot />
 		</main>
 		<Footer />

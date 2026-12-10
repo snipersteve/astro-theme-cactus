@@ -26,10 +26,10 @@ export default {
 					"&:hover": {
 						"@apply decoration-link decoration-2": {},
 					},
-					"@apply underline underline-offset-2": {},
+					"@apply underline decoration-1 underline-offset-4 transition-colors": {},
 				},
 				".title": {
-					"@apply text-2xl font-semibold text-accent-2": {},
+					"@apply text-2xl font-bold tracking-tight text-accent-2 sm:text-3xl": {},
 				},
 			});
 		}),
@@ -45,9 +45,20 @@ export default {
 				textColor: "hsl(var(--theme-text) / <alpha-value>)",
 			},
 			fontFamily: {
-				// Add any custom fonts here
-				sans: [...fontFamily.sans],
-				serif: [...fontFamily.serif],
+				// Chinese-friendly system sans stack; keep mono for code/dates
+				sans: [
+					'"PingFang SC"',
+					'"Hiragino Sans GB"',
+					'"Microsoft YaHei"',
+					'"Noto Sans SC"',
+					...fontFamily.sans,
+				],
+				serif: [
+					'"Songti SC"',
+					'"Noto Serif SC"',
+					...fontFamily.serif,
+				],
+				mono: [...fontFamily.mono],
 			},
 			transitionProperty: {
 				height: "height",
@@ -57,24 +68,93 @@ export default {
 			typography: (theme) => ({
 				DEFAULT: {
 					css: {
+						maxWidth: "none",
 						a: {
 							"@apply cactus-link": "",
 						},
+						p: {
+							marginTop: "1.2em",
+							marginBottom: "1.2em",
+						},
+						h2: {
+							fontSize: "1.35em",
+							marginTop: "2em",
+							marginBottom: "0.85em",
+							lineHeight: "1.45",
+						},
+						h3: {
+							fontSize: "1.15em",
+							marginTop: "1.6em",
+							marginBottom: "0.65em",
+							lineHeight: "1.5",
+						},
+						"ul, ol": {
+							marginTop: "1em",
+							marginBottom: "1em",
+						},
+						li: {
+							marginTop: "0.45em",
+							marginBottom: "0.45em",
+						},
 						blockquote: {
-							borderLeftWidth: "0",
+							borderLeftWidth: "3px",
+							borderLeftColor: "hsl(var(--theme-accent) / 0.65)",
+							backgroundColor: "hsl(var(--theme-accent) / 0.04)",
+							paddingTop: "0.65rem",
+							paddingBottom: "0.65rem",
+							paddingLeft: "1rem",
+							paddingRight: "1rem",
+							borderRadius: "0 0.375rem 0.375rem 0",
+							fontStyle: "normal",
+							fontWeight: "400",
+							quotes: "none",
+						},
+						"blockquote p:first-of-type::before": {
+							content: "none",
+						},
+						"blockquote p:last-of-type::after": {
+							content: "none",
+						},
+						"blockquote p": {
+							marginTop: "0.35em",
+							marginBottom: "0.35em",
 						},
 						code: {
-							border: "1px dotted #666",
-							borderRadius: "2px",
+							fontFamily: fontFamily.mono.join(", "),
+							fontSize: "0.88em",
+							fontWeight: "400",
+							backgroundColor: "hsl(var(--theme-text) / 0.07)",
+							padding: "0.15em 0.4em",
+							borderRadius: "4px",
+						},
+						"code::before": {
+							content: "none",
+						},
+						"code::after": {
+							content: "none",
+						},
+						"pre code": {
+							backgroundColor: "transparent",
+							padding: "0",
+						},
+						img: {
+							borderRadius: "0.5rem",
+							marginTop: "1.5em",
+							marginBottom: "1.5em",
+							marginLeft: "auto",
+							marginRight: "auto",
 						},
 						kbd: {
 							"@apply dark:bg-textColor": "",
 						},
 						hr: {
 							borderTopStyle: "dashed",
+							borderColor: "hsl(var(--theme-text) / 0.2)",
+							marginTop: "2.25em",
+							marginBottom: "2.25em",
 						},
 						strong: {
-							fontWeight: "700",
+							fontWeight: "600",
 						},
 						sup: {
 							"@apply ms-0.5": "",

@@ -12,13 +12,13 @@ const { as: Tag = "div", post, withDesc = false } = Astro.props;
 ---
 
 <FormattedDate
-	class="min-w-[120px] font-semibold text-gray-600 dark:text-gray-400"
+	class="min-w-[110px] font-mono text-sm text-gray-500 dark:text-gray-400"
 	date={post.data.publishDate}
 />
-<Tag>
+<Tag class="text-base sm:text-[1.0625rem]">
 	{post.data.draft && <span class="text-red-500">(Draft) </span>}
 	<a class="cactus-link" data-astro-prefetch href={`/posts/${post.id}/`}>
 		{post.data.title}
 	</a>
 </Tag>
-{withDesc && <q class="line-clamp-3 italic">{post.data.description}</q>}
+{withDesc && post.data.description && <q class="line-clamp-3 text-sm text-gray-500 dark:text-gray-400">{post.data.description}</q>}

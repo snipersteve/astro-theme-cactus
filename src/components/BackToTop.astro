@@ -1,0 +1,50 @@
+---
+interface Props {
+	targetId?: string;
+}
+
+const { targetId = "article-top" } = Astro.props;
+---
+
+<button
+	aria-label="返回顶部"
+	class="z-90 fixed bottom-8 end-4 flex h-10 w-10 translate-y-28 items-center justify-center rounded-full border-2 border-transparent bg-zinc-200 text-3xl opacity-0 shadow-sm transition-all duration-300 hover:border-link data-[show=true]:translate-y-0 data-[show=true]:opacity-100 dark:bg-zinc-700 sm:end-8 sm:h-11 sm:w-11"
+	data-show="false"
+	data-target-id={targetId}
+	id="to-top-btn"
+	type="button"
+>
+	<svg
+		aria-hidden="true"
+		class="h-5 w-5"
+		fill="none"
+		focusable="false"
+		stroke="currentColor"
+		stroke-width="2"
+		viewBox="0 0 24 24"
+		xmlns="http://www.w3.org/2000/svg"
+	>
+		<path d="M4.5 15.75l7.5-7.5 7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+	</svg>
+</button>
+
+<script>
+	const scrollBtn = document.getElementById("to-top-btn") as HTMLButtonElement | null;
+	if (scrollBtn) {
+		const targetId = scrollBtn.dataset.targetId || "article-top";
+		const targetHeader = document.getElementById(targetId);
+
+		scrollBtn.addEventListener("click", () => {
+			document.documentElement.scrollTo({ behavior: "smooth", top: 0 });
+		});
+
+		if (targetHeader) {
+			const observer = new IntersectionObserver((entries) => {
+				entries.forEach((entry) => {
+					scrollBtn.dataset.show = (!entry.isIntersecting).toString();
+				});
+			});
+			observer.observe(targetHeader);
+		}
+	}
+</script>

@@ -14,7 +14,7 @@ export const siteConfig: SiteConfig = {
 		},
 	},
 	// Used as the default description meta property and webmanifest description
-	description: "An opinionated starter theme for Astro",
+	description: "科学生活 —— 个人思考、AI 实践与生活记录",
 	// HTML lang property, found in src/layouts/Base.astro L:18 & astro.config.ts L:48
 	lang: "zh-CN",
 	// Meta property, found in src/components/BaseHead.astro L:42
@@ -27,19 +27,19 @@ export const siteConfig: SiteConfig = {
 export const menuLinks: { path: string; title: string }[] = [
 	{
 		path: "/",
-		title: "Home",
+		title: "首页",
 	},
 	// {
 	// 	path: "/about/",
-	// 	title: "About",
+	// 	title: "关于",
 	// },
 	{
 		path: "/posts/",
-		title: "Posts",
+		title: "文章",
 	},
 	{
 		path: "/pages/",
-		title: "Pages",
+		title: "随笔",
 	},
 ];
 
@@ -49,8 +49,8 @@ export const expressiveCodeOptions: AstroExpressiveCodeOptions = {
 		borderRadius: "4px",
 		codeFontFamily:
 			'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;',
-		codeFontSize: "0.875rem",
-		codeLineHeight: "1.7142857rem",
+		codeFontSize: "0.9375rem",
+		codeLineHeight: "1.7",
 		codePaddingInline: "1rem",
 		frames: {
 			frameBoxShadowCssValue: "none",

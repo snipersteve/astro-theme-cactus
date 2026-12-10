@@ -1,6 +1,5 @@
 ---
 import { type CollectionEntry, getCollection } from "astro:content";
-// import SocialList from "@/components/SocialList.astro";
 import PostPreview from "@/components/blog/PostPreview.astro";
 import Note from "@/components/note/Note.astro";
 import { getAllPosts } from "@/data/post";
@@ -15,40 +14,50 @@ const allPostsByDate = allPosts
 	.slice(0, MAX_POSTS) as CollectionEntry<"post">[];
 
 // Notes
-const MAX_NOTES = 3;
+const MAX_NOTES = 5;
 const allNotes = await getCollection("note");
-const allNotesByDate = allNotes
-	.sort(collectionDateSort)
-	.slice(0, MAX_NOTES);
+const allNotesByDate = allNotes.sort(collectionDateSort).slice(0, MAX_NOTES);
 ---
 
-<PageLayout meta={{ title: "Home" }}>
-	<section aria-label="Blog post list" class="mt-8">
-		<h2 class="title mb-6 text-xl text-accent"><a href="/posts/">Posts</a></h2>
-		<ul class="space-y-4" role="list">
-			{
-				allPostsByDate.map((p) => (
-					<li class="grid gap-2 sm:grid-cols-[auto_1fr]">
-						<PostPreview post={p} />
-					</li>
-				))
-			}
-		</ul>
-	</section>
+<PageLayout meta={{ title: "首页" }}>
 	{
 		allNotesByDate.length > 0 && (
-			<section class="mt-16">
-				<h2 class="title mb-6 text-xl text-accent">
-					<a href="/pages/">Pages</a>
-				</h2>
-				<ul class="space-y-4" role="list">
+			<section class="mt-6">
+				<div class="mb-5 flex items-baseline justify-between">
+					<h2 class="title text-xl text-accent sm:text-2xl">
+						<a href="/pages/">随笔</a>
+					</h2>
+					<a class="text-sm text-gray-500 hover:text-accent dark:text-gray-400" href="/pages/">
+						全部 →
+					</a>
+				</div>
+				<ul class="space-y-3.5" role="list">
 					{allNotesByDate.map((note) => (
-						<li class="grid gap-2 sm:grid-cols-[auto_1fr]">
-							<Note note={note} as="h3" isPreview />
+						<li class="grid items-baseline gap-1 sm:grid-cols-[auto_1fr] sm:gap-4">
+							<Note as="h3" isPreview note={note} />
 						</li>
 					))}
 				</ul>
 			</section>
 		)
 	}
+	<section aria-label="Blog post list" class="mt-14">
+		<div class="mb-5 flex items-baseline justify-between">
+			<h2 class="title text-xl text-accent sm:text-2xl">
+				<a href="/posts/">文章</a>
+			</h2>
+			<a class="text-sm text-gray-500 hover:text-accent dark:text-gray-400" href="/posts/">
+				全部 →
+			</a>
+		</div>
+		<ul class="space-y-3.5" role="list">
+			{
+				allPostsByDate.map((p) => (
+					<li class="grid items-baseline gap-1 sm:grid-cols-[auto_1fr] sm:gap-4">
+						<PostPreview post={p} />
+					</li>
+				))
+			}
+		</ul>
+	</section>
 </PageLayout>
