@@ -8,14 +8,24 @@ interface Props {
 const {
 	heading: { children, depth, slug, text },
 } = Astro.props;
+const paddingClass = depth <= 2 ? "ps-3.5 py-1.5" : depth === 3 ? "ps-6 py-1" : "ps-8 py-1";
+const textClass =
+	depth <= 2
+		? "text-[0.8125rem] text-gray-600 dark:text-gray-400"
+		: "text-xs text-gray-500 dark:text-gray-400/80";
 ---
 
-<li class={`${depth > 2 ? "ms-2" : ""}`}>
+<li>
 	<a
-		aria-label={`Scroll to section: ${text}`}
-		class={`block line-clamp-2 hover:text-accent ${depth <= 2 ? "mt-3" : "mt-2 text-[0.6875rem]"}`}
-		href={`#${slug}`}><span class="me-0.5">#</span>{text}</a
+		aria-label={`跳转到章节：${text}`}
+		class={`-ms-px block border-s-2 border-transparent leading-snug transition-colors duration-150 hover:border-gray-400 hover:text-accent-2 dark:hover:border-gray-500 data-[active=true]:border-accent data-[active=true]:font-medium data-[active=true]:text-accent dark:data-[active=true]:border-accent dark:data-[active=true]:text-accent ${paddingClass} ${textClass}`}
+		data-active="false"
+		data-toc-link
+		data-toc-slug={slug}
+		href={`#${slug}`}
 	>
+		{text}
+	</a>
 	{
 		!!children.length && (
 			<ul>

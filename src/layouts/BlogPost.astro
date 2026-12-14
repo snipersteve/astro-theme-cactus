@@ -41,14 +41,13 @@ const readingTime =
 	}}
 	type="post"
 >
-	<div class="gap-x-10 lg:flex lg:items-start">
-		{!!headings.length && <TOC headings={headings} />}
-		<article class="min-w-0 flex-grow break-words" data-pagefind-body>
+	<div class="relative">
+		<article class="min-w-0 break-words" data-pagefind-body>
 			<div id="blog-hero">
 				<Masthead content={post} readingTime={readingTime} />
 			</div>
 			<div
-				class="prose prose-cactus mt-8 max-w-none prose-headings:font-semibold prose-headings:text-accent-2 prose-headings:before:absolute prose-headings:before:-ms-4 prose-headings:before:text-accent sm:prose-headings:before:content-['#'] sm:prose-th:before:content-none"
+				class="prose prose-cactus mt-8 max-w-none prose-headings:scroll-mt-10 prose-headings:font-semibold prose-headings:text-accent-2 prose-headings:before:absolute prose-headings:before:-ms-4 prose-headings:before:text-accent sm:prose-headings:before:content-['#'] sm:prose-th:before:content-none"
 			>
 				<slot />
 				<WebMentions />
@@ -79,6 +78,7 @@ const readingTime =
 				)
 			}
 		</article>
+		{!!headings.length && <TOC headings={headings} />}
 	</div>
 	<BackToTop targetId="blog-hero" />
 </BaseLayout>

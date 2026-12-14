@@ -44,3 +44,11 @@
 		line-height: 1.9;
 	}
 }
+
+.toc-nav {
+	scrollbar-width: none;
+}
+
+.toc-nav::-webkit-scrollbar {
+	display: none;
+}

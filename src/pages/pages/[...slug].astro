@@ -39,9 +39,8 @@ const meta = {
 ---
 
 <PageLayout backHref="/pages/" backLabel="返回随笔" meta={meta} type="post">
-	<div class="gap-x-10 lg:flex lg:items-start">
-		{!!headings.length && <TOC headings={headings} />}
-		<div class="min-w-0 flex-grow">
+	<div class="relative">
+		<div class="min-w-0">
 			<Note as="h1" note={note} />
 			{
 				(prevNote || nextNote) && (
@@ -69,6 +68,7 @@ const meta = {
 				)
 			}
 		</div>
+		{!!headings.length && <TOC headings={headings} />}
 	</div>
 	<BackToTop targetId="note-hero" />
 </PageLayout>
